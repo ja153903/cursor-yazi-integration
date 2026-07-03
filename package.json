@@ -17,6 +17,13 @@
         "command": "yaziIntegration.toggle",
         "title": "Yazi: Toggle"
       }
+    ],
+    "keybindings": [
+      {
+        "command": "yaziIntegration.toggle",
+        "key": "ctrl+alt+y",
+        "mac": "cmd+alt+y"
+      }
     ]
   },
   "scripts": {
