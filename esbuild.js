@@ -1,20 +1,20 @@
-const esbuild = require('esbuild');
+const esbuild = require("esbuild");
 
-const watch = process.argv.includes('--watch');
-const production = process.argv.includes('--production');
+const watch = process.argv.includes("--watch");
+const production = process.argv.includes("--production");
 
 async function main() {
   const ctx = await esbuild.context({
-    entryPoints: ['src/extension.ts'],
+    entryPoints: ["src/extension.ts"],
     bundle: true,
-    format: 'cjs',
+    format: "cjs",
     minify: production,
     sourcemap: !production,
     sourcesContent: false,
-    platform: 'node',
-    outfile: 'dist/extension.js',
-    external: ['vscode'],
-    logLevel: 'info',
+    platform: "node",
+    outfile: "dist/extension.js",
+    external: ["vscode"],
+    logLevel: "info",
   });
   if (watch) {
     await ctx.watch();

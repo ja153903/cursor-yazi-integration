@@ -1,4 +1,4 @@
-import { resolveInitialCwd, type WorkspaceFolderLike } from './cwd.js';
+import { resolveInitialCwd, type WorkspaceFolderLike } from "./cwd.js";
 
 export interface TerminalOptionsLike {
   name: string;
@@ -9,12 +9,12 @@ export interface TerminalOptionsLike {
 export function buildTerminalOptions(
   sandboxDir: string,
   useSandbox: boolean,
-  workspaceFolders: readonly WorkspaceFolderLike[] | undefined
+  workspaceFolders: readonly WorkspaceFolderLike[] | undefined,
 ): TerminalOptionsLike {
   const cwd = resolveInitialCwd(workspaceFolders);
   const env: Record<string, string> = {};
   if (useSandbox) {
     env.YAZI_CONFIG_HOME = sandboxDir;
   }
-  return { name: 'Yazi', cwd, env };
+  return { name: "Yazi", cwd, env };
 }

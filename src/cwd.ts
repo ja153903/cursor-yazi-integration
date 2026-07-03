@@ -3,7 +3,7 @@ export interface WorkspaceFolderLike {
 }
 
 export function resolveInitialCwd(
-  workspaceFolders: readonly WorkspaceFolderLike[] | undefined
+  workspaceFolders: readonly WorkspaceFolderLike[] | undefined,
 ): string | undefined {
   if (!workspaceFolders || workspaceFolders.length === 0) {
     return undefined;
